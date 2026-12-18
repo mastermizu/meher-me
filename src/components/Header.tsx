@@ -9,11 +9,11 @@ const Header = () => {
   const { scrollToSection } = useSmoothScroll();
 
   const navItems = [
-    { name: "About", href: "#about" },
-    { name: "Expertise", href: "#skills" },
-    { name: "Timeline", href: "#timeline" },
-    { name: "Work", href: "#portfolio" },
-    { name: "Testimonials", href: "#testimonials" },
+    { name: "Results", href: "#results" },
+    { name: "What I do", href: "#what-i-do" },
+    { name: "Case studies", href: "#case-studies" },
+    { name: "Journey", href: "#journey" },
+    { name: "Recommendations", href: "#recommendations" },
   ];
 
   const handleNavClick = (href: string) => {
@@ -22,7 +22,7 @@ const Header = () => {
   };
 
   useEffect(() => {
-    // Initialize orange background position to "Let's Talk"
+    // Initialize orange background position to "Contact"
     const initializeIndicator = () => {
       const letsTalkElement = document.querySelector('[data-lets-talk]') as HTMLElement;
       const parentElement = letsTalkElement?.parentElement;
@@ -53,7 +53,7 @@ const Header = () => {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-1 relative"
                onMouseLeave={(e) => {
-                 // Return to "Let's Talk" position
+                 // Return to "Contact" position
                  const letsTalkElement = e.currentTarget.querySelector('[data-lets-talk]') as HTMLElement;
                  if (letsTalkElement) {
                    const rect = letsTalkElement.getBoundingClientRect();
@@ -68,7 +68,7 @@ const Header = () => {
               <span className="text-gradient">Meher</span>
             </a>
             
-            {/* Sliding background - starts at "Let's Talk" position */}
+            {/* Sliding background - starts at "Contact" position */}
             <div className="absolute bg-hubspot-orange rounded-full h-10 transition-all duration-300 ease-out" 
                  style={{
                    left: 'var(--indicator-left, 0px)',
@@ -103,11 +103,11 @@ const Header = () => {
             
             
             <motion.a
-              href="#strategy"
+              href="#contact"
               data-lets-talk
               onClick={(e) => {
                 e.preventDefault();
-                handleNavClick('#strategy');
+                handleNavClick('#contact');
               }}
               className="relative px-4 py-2 text-white transition-colors duration-300 font-medium rounded-full z-10"
               onMouseEnter={(e) => {
@@ -122,7 +122,7 @@ const Header = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <span className="relative z-10">Let's Talk</span>
+              <span className="relative z-10">Contact</span>
             </motion.a>
 
           </div>
@@ -156,14 +156,17 @@ const Header = () => {
                     key={item.name}
                     href={item.href}
                     className="group relative px-4 py-3 text-white/80 hover:text-white transition-all duration-300 font-medium rounded-xl"
-                    onClick={() => setIsMenuOpen(false)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(item.href);
+                    }}
                   >
                     <span className="relative z-10">{item.name}</span>
                     <div className="absolute inset-0 bg-hubspot-orange rounded-xl scale-0 group-hover:scale-100 transition-transform duration-300 ease-out"></div>
                   </a>
                 ))}
                 <a
-                  href="#strategy"
+                  href="#contact"
                   onClick={() => setIsMenuOpen(false)}
                   className="inline-block"
                 >
@@ -173,7 +176,7 @@ const Header = () => {
                     className="w-full border-2 border-hubspot-orange text-hubspot-orange hover:bg-hubspot-orange hover:text-white rounded-xl mt-4 font-bold text-lg py-3 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
                   >
                     <Target className="mr-2 h-5 w-5" />
-                    Let's Talk
+                    Contact
                   </Button>
                 </a>
               </div>
